@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gravity Falls</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #2b0040, #6a0dad, #9c27b0);
+    color: white;
+    text-align: center;
+}
+
+/* TITLE */
+header {
+    padding: 40px;
+    font-size: 42px;
+    font-weight: bold;
+}
+
+/* BUTTONS GLASS STYLE */
+.glass-btn {
+    margin: 15px;
+    padding: 15px 35px;
+    font-size: 18px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.glass-btn:hover {
+    background: rgba(255,255,255,0.25);
+    transform: scale(1.05);
+}
+
+/* TEXT GLASS CARD */
+#dialog {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    text-align: left;
+    line-height: 1.6;
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+/* QR */
+#qrcode {
+    margin: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>Gravity Falls</header>
+
+<button class="glass-btn" onclick="showDialog()">Season 1 Episode 1</button>
+<button class="glass-btn" onclick="generateQR()">Generate QR Code</button>
+
+<div id="dialog"></div>
+<div id="qrcode"></div>
+
+<script>
+
+function showDialog(){
+document.getElementById("dialog").innerHTML = `
+<h2>Season 1 Episode 1 – Tourist Trapped</h2>
+
+<p>Dipper and Mabel Pines, twelve-year-old twins, are sent away for the summer to the small town of Gravity Falls, Oregon. Instead of spending their vacation having fun at home, they must stay with their great-uncle Stan.</p>
+
+<p>Stan runs a strange tourist trap called the “Mystery Shack.” He sells fake supernatural items to tourists and makes money by tricking them into believing the town is full of mysteries.</p>
+
+<p>From the moment they arrive, Dipper feels something is off about Gravity Falls. The town seems strange and mysterious. While exploring the forest one day, Dipper discovers a hidden journal inside a tree. The book has a large number “3” on its cover.</p>
+
+<p>Inside the journal are detailed notes about supernatural creatures and unexplained phenomena in Gravity Falls. Dipper realizes the town is not normal — it’s full of real mysteries.</p>
+
+<p>Meanwhile, Mabel meets a teenage boy named Norman and quickly develops a crush on him. She is excited and believes she has found true love.</p>
+
+<p>However, Dipper becomes suspicious of Norman after reading in the journal about gnomes — small magical creatures that can disguise themselves. He begins to suspect that Norman is not who he seems to be.</p>
+
+<p>Eventually, Dipper discovers the truth: Norman is actually a group of gnomes stacked together inside a trench coat, pretending to be a human boy.</p>
+
+<p>The gnomes attempt to kidnap Mabel because they want to make her their queen. Dipper rushes to save his sister. After a chaotic battle in the forest, the twins manage to defeat the gnomes using a leaf blower.</p>
+
+<p>In the end, Mabel learns that things are not always what they seem. Dipper becomes more determined to uncover the secrets of Gravity Falls using the mysterious journal.</p>
+
+<p>The episode ends with Dipper realizing that Gravity Falls is a place full of strange and supernatural secrets — and this is only the beginning.</p>
+`;
+}
+
+function generateQR(){
+document.getElementById("qrcode").innerHTML = "";
+new QRCode(document.getElementById("qrcode"), {
+    text: window.location.href,
+    width: 200,
+    height: 200
+});
+}
+
+</script>
+
+</body>
+</html>
